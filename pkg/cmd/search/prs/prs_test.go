@@ -170,6 +170,30 @@ func TestNewCmdPrs(t *testing.T) {
 				},
 			},
 		},
+		{
+			name:  "locked=true flag",
+			input: "--locked=true",
+			output: shared.IssuesOptions{
+				Query: search.Query{
+					Keywords:   []string{},
+					Kind:       "issues",
+					Limit:      30,
+					Qualifiers: search.Qualifiers{Type: "pr", Is: []string{"locked"}},
+				},
+			},
+		},
+		{
+			name:  "locked=false flag",
+			input: "--locked=false",
+			output: shared.IssuesOptions{
+				Query: search.Query{
+					Keywords:   []string{},
+					Kind:       "issues",
+					Limit:      30,
+					Qualifiers: search.Qualifiers{Type: "pr", Is: []string{"unlocked"}},
+				},
+			},
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
